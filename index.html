@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmadouro de Aura</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #202b55 0%, transparent 35%),
+                radial-gradient(circle at bottom right, #17203d 0%, transparent 35%),
+                #080b14;
+            color: #fff;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            margin: auto;
+        }
+
+        header {
+            padding: 28px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(8,11,20,0.7);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #7c5cff;
+        }
+
+        .header-subtitle {
+            color: #8e96aa;
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 55px 0 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1;
+            letter-spacing: -3px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #7c5cff;
+        }
+
+        .hero p {
+            color: #9299ab;
+        }
+
+        /* NÍVEIS */
+
+        .levels-box {
+            margin: 20px 0 30px;
+            padding: 22px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .levels-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .levels {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .level {
+            padding: 13px 8px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .level-points {
+            font-size: 11px;
+            color: #777f92;
+            margin-bottom: 6px;
+        }
+
+        .level-name {
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .level.lixo {
+            border: 1px solid rgba(255, 70, 90, .3);
+        }
+
+        /* PODIUM */
+
+        .podium {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .podium-card {
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 22px;
+            background: rgba(255,255,255,0.045);
+            backdrop-filter: blur(15px);
+            text-align: center;
+            transition: .25s;
+        }
+
+        .podium-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(124,92,255,0.5);
+        }
+
+        .podium-card.first {
+            background: linear-gradient(
+                145deg,
+                rgba(124,92,255,.2),
+                rgba(255,255,255,.04)
+            );
+        }
+
+        .position {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 65px;
+            height: 65px;
+            margin: auto auto 13px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c5cff, #4e8cff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 21px;
+        }
+
+        .podium-card h3 {
+            margin-bottom: 6px;
+            font-size: 17px;
+        }
+
+        .podium-card p {
+            color: #969daf;
+            font-size: 13px;
+        }
+
+        .podium-level {
+            margin-top: 8px;
+            color: #a99cff;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .points {
+            margin-top: 13px;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .points small {
+            color: #81899c;
+            font-size: 11px;
+        }
+
+        /* CONTROLES */
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin: 35px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .search {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 13px;
+            background: rgba(255,255,255,.05);
+            color: white;
+            outline: none;
+        }
+
+        .search input:focus {
+            border-color: #7c5cff;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 13px;
+            padding: 13px 18px;
+            cursor: pointer;
+            color: white;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #7c5cff;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,.08);
+        }
+
+        /* TABELA */
+
+        .ranking-box {
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 22px;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        .ranking-header {
+            padding: 22px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ranking-header h2 {
+            font-size: 20px;
+        }
+
+        .ranking-header span {
+            color: #7f8799;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th,
+        td {
+            padding: 17px 20px;
+            text-align: left;
+        }
+
+        th {
+            color: #737b90;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tbody tr {
+            border-top: 1px solid rgba(255,255,255,.055);
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: rgba(255,255,255,.035);
+        }
+
+        .rank-number {
+            font-weight: 900;
+            color: #8c94a8;
+        }
+
+        .player {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .player-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c5cff, #4e8cff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .player-name {
+            font-weight: 800;
+        }
+
+        .player-status {
+            font-size: 11px;
+            color: #a99cff;
+            margin-top: 3px;
+            font-weight: 900;
+        }
+
+        .player-status.lixo {
+            color: #ff526b;
+        }
+
+        .win {
+            color: #54d98c;
+        }
+
+        .loss {
+            color: #ff657a;
+        }
+
+        .negative {
+            color: #ff526b;
+            font-weight: 900;
+        }
+
+        .positive {
+            color: #fff;
+            font-weight: 900;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .small-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            background: rgba(255,255,255,.07);
+            cursor: pointer;
+            font-weight: 900;
+        }
+
+        .small-btn:hover {
+            background: #7c5cff;
+        }
+
+        .delete:hover {
+            background: #e64c62;
+        }
+
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.72);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 500;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: min(480px, 100%);
+            background: #111625;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .close {
+            background: none;
+            border: none;
+            color: #9ba2b3;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #8991a4;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 11px;
+            border: 1px solid rgba(255,255,255,.1);
+            background: rgba(255,255,255,.05);
+            color: white;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #7c5cff;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px;
+            color: #777f92;
+        }
+
+        footer {
+            text-align: center;
+            color: #555d70;
+            padding: 20px 0 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 950px) {
+            .levels {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 750px) {
+
+            .podium {
+                grid-template-columns: 1fr;
+            }
+
+            .header-subtitle {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 35px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .levels {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="container header-content">
+
+        <div class="logo">
+            Farmadouro de <span>Aura</span>
+        </div>
+
+        <div class="header-subtitle">
+            Ranking oficial da galera
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <h1>
+            Quem tem mais <span>Aura?</span>
+        </h1>
+
+        <p>
+            O ranking oficial dos maiores farmadores de aura.
+        </p>
+
+    </section>
+
+
+    <!-- NÍVEIS -->
+
+    <section class="levels-box">
+
+        <div class="levels-title">
+            Níveis de Aura
+        </div>
+
+        <div class="levels">
+
+            <div class="level lixo">
+                <div class="level-points">MENOS DE 0</div>
+                <div class="level-name">LIXOOOOOOOO</div>
+            </div>
+
+            <div class="level">
+                <div class="level-points">0 — 100</div>
+                <div class="level-name">BETA</div>
+            </div>
+
+            <div class="level">
+                <div class="level-points">101 — 200</div>
+                <div class="level-name">BETA MELHORADO</div>
+            </div>
+
+            <div class="level">
+                <div class="level-points">201 — 300</div>
+                <div class="level-name">FARMADOR</div>
+            </div>
+
+            <div class="level">
+                <div class="level-points">301 — 400</div>
+                <div class="level-name">QUE AURA</div>
+            </div>
+
+            <div class="level">
+                <div class="level-points">401 — 500</div>
+                <div class="level-name">QUE AURA DA PORRA</div>
+            </div>
+
+            <div class="level">
+                <div class="level-points">501+</div>
+                <div class="level-name">NEM SEI MAIS O QUE ESCREVER</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PODIUM -->
+
+    <section class="podium" id="podium"></section>
+
+
+    <!-- CONTROLES -->
+
+    <section class="controls">
+
+        <div class="search">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Pesquisar farmador..."
+            >
+
+        </div>
+
+        <button
+            class="btn btn-primary"
+            onclick="openModal()"
+        >
+            + Adicionar jogador
+        </button>
+
+        <button
+            class="btn btn-secondary"
+            onclick="resetRanking()"
+        >
+            Resetar
+        </button>
+
+    </section>
+
+
+    <!-- RANKING -->
+
+    <section class="ranking-box">
+
+        <div class="ranking-header">
+
+            <h2>
+                Ranking dos Farmadores
+            </h2>
+
+            <span id="playerCount">
+                0 jogadores
+            </span>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Farmador</th>
+                        <th>Aura</th>
+                        <th>Cargo</th>
+                        <th>Vitórias</th>
+                        <th>Derrotas</th>
+                        <th>Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="rankingBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Farmadouro de Aura • Quem tem aura, aparece no ranking.
+</footer>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="playerModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="modalTitle">
+                    Adicionar farmador
+                </h2>
+
+                <p style="color:#777f92; font-size:13px; margin-top:5px;">
+                    Cadastre um novo farmador de aura.
+                </p>
+
+            </div>
+
+            <button
+                class="close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="playerForm">
+
+            <div class="form-group">
+
+                <label>Nome</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Nome do jogador"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Pontos de Aura</label>
+
+                <input
+                    type="number"
+                    id="points"
+                    value="0"
+                    step="1"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Vitórias</label>
+
+                <input
+                    type="number"
+                    id="wins"
+                    value="0"
+                    min="0"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Derrotas</label>
+
+                <input
+                    type="number"
+                    id="losses"
+                    value="0"
+                    min="0"
+                    required
+                >
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal()"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Salvar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /*
+    ========================================
+    JOGADORES INICIAIS
+    ========================================
+    */
+
+    const defaultPlayers = [
+
+        {
+            id: 1,
+            name: "PEDRO FARMADOURO",
+            points: 0,
+            wins: 0,
+            losses: 0
+        },
+
+        {
+            id: 2,
+            name: "WILSINHO DA MASSA",
+            points: 0,
+            wins: 0,
+            losses: 0
+        },
+
+        {
+            id: 3,
+            name: "KAMIKASE",
+            points: 0,
+            wins: 0,
+            losses: 0
+        },
+
+        {
+            id: 4,
+            name: "MENDINGO SEM CASA",
+            points: 0,
+            wins: 0,
+            losses: 0
+        }
+
+    ];
+
+
+    /*
+    ========================================
+    CARREGAR RANKING
+    ========================================
+    */
+
+    let players =
+        JSON.parse(
+            localStorage.getItem("farmadouro_players")
+        ) || JSON.parse(
+            JSON.stringify(defaultPlayers)
+        );
+
+    let editingId = null;
+
+
+    /*
+    ========================================
+    NÍVEL
+    ========================================
+    */
+
+    function getLevel(points) {
+
+        if (points < 0) {
+            return "LIXOOOOOOOO";
+        }
+
+        if (points <= 100) {
+            return "BETA";
+        }
+
+        if (points <= 200) {
+            return "BETA MELHORADO";
+        }
+
+        if (points <= 300) {
+            return "FARMADOR";
+        }
+
+        if (points <= 400) {
+            return "QUE AURA";
+        }
+
+        if (points <= 500) {
+            return "QUE AURA DA PORRA";
+        }
+
+        return "NEM SEI MAIS O QUE ESCREVER";
+
+    }
+
+
+    /*
+    ========================================
+    SALVAR
+    ========================================
+    */
+
+    function savePlayers() {
+
+        localStorage.setItem(
+            "farmadouro_players",
+            JSON.stringify(players)
+        );
+
+    }
+
+
+    /*
+    ========================================
+    ORDENAR
+    ========================================
+    */
+
+    function sortedPlayers() {
+
+        return [...players].sort(
+            (a, b) => b.points - a.points
+        );
+
+    }
+
+
+    /*
+    ========================================
+    INICIAIS
+    ========================================
+    */
+
+    function getInitials(name) {
+
+        const words =
+            name.trim().split(" ");
+
+        if (words.length >= 2) {
+
+            return (
+                words[0][0] +
+                words[words.length - 1][0]
+            ).toUpperCase();
+
+        }
+
+        return name
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+    /*
+    ========================================
+    PODIUM
+    ========================================
+    */
+
+    function renderPodium() {
+
+        const podium =
+            document.getElementById("podium");
+
+        const ranking =
+            sortedPlayers().slice(0, 3);
+
+        const medals = [
+            "🥇",
+            "🥈",
+            "🥉"
+        ];
+
+
+        podium.innerHTML =
+            ranking.map((player, index) => {
+
+                const level =
+                    getLevel(player.points);
+
+                const isLixo =
+                    player.points < 0;
+
+                return `
+
+                    <div class="podium-card ${index === 0 ? "first" : ""}">
+
+                        <div class="position">
+                            ${medals[index]}
+                        </div>
+
+                        <div class="avatar">
+                            ${getInitials(player.name)}
+                        </div>
+
+                        <h3>
+                            ${escapeHTML(player.name)}
+                        </h3>
+
+                        <p>
+                            ${player.wins} vitórias
+                            •
+                            ${player.losses} derrotas
+                        </p>
+
+                        <div class="podium-level ${isLixo ? "player-status lixo" : ""}">
+                            ${level}
+                        </div>
+
+                        <div class="points">
+
+                            ${player.points.toLocaleString("pt-BR")}
+
+                            <small>
+                                AURA
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+    }
+
+
+    /*
+    ========================================
+    RANKING
+    ========================================
+    */
+
+    function renderRanking(filter = "") {
+
+        const body =
+            document.getElementById("rankingBody");
+
+        const ranking =
+            sortedPlayers().filter(player =>
+                player.name
+                    .toLowerCase()
+                    .includes(filter.toLowerCase())
+            );
+
+
+        document.getElementById("playerCount")
+            .textContent =
+            `${players.length} jogador${players.length !== 1 ? "es" : ""}`;
+
+
+        if (ranking.length === 0) {
+
+            body.innerHTML = `
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="empty">
+                            Nenhum farmador encontrado.
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        body.innerHTML =
+            ranking.map(player => {
+
+                const position =
+                    sortedPlayers().findIndex(
+                        p => p.id === player.id
+                    ) + 1;
+
+
+                const level =
+                    getLevel(player.points);
+
+
+                const isNegative =
+                    player.points < 0;
+
+
+                return `
+
+                    <tr>
+
+                        <td>
+
+                            <span class="rank-number">
+                                ${position}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="player">
+
+                                <div class="player-avatar">
+                                    ${getInitials(player.name)}
+                                </div>
+
+                                <div>
+
+                                    <div class="player-name">
+                                        ${escapeHTML(player.name)}
+                                    </div>
+
+                                    <div class="player-status ${isNegative ? "lixo" : ""}">
+                                        ${level}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="${isNegative ? "negative" : "positive"}">
+
+                                ${player.points.toLocaleString("pt-BR")}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <strong class="${isNegative ? "negative" : ""}">
+                                ${level}
+                            </strong>
+
+                        </td>
+
+
+                        <td class="win">
+                            ${player.wins}
+                        </td>
+
+
+                        <td class="loss">
+                            ${player.losses}
+                        </td>
+
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <button
+                                    class="small-btn"
+                                    title="Farmar +25 aura"
+                                    onclick="addAura(${player.id})"
+                                >
+                                    +
+                                </button>
+
+
+                                <button
+                                    class="small-btn"
+                                    title="Perder -15 aura"
+                                    onclick="removeAura(${player.id})"
+                                >
+                                    −
+                                </button>
+
+
+                                <button
+                                    class="small-btn"
+                                    title="Editar"
+                                    onclick="editPlayer(${player.id})"
+                                >
+                                    ✎
+                                </button>
+
+
+                                <button
+                                    class="small-btn delete"
+                                    title="Excluir"
+                                    onclick="deletePlayer(${player.id})"
+                                >
+                                    ×
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }).join("");
+
+    }
+
+
+    /*
+    ========================================
+    RENDERIZAR
+    ========================================
+    */
+
+    function render() {
+
+        renderPodium();
+
+        renderRanking(
+            document.getElementById("searchInput").value
+        );
+
+    }
+
+
+    /*
+    ========================================
+    +25 AURA
+    ========================================
+    */
+
+    function addAura(id) {
+
+        const player =
+            players.find(p => p.id === id);
+
+        if (!player) return;
+
+        player.points += 25;
+
+        player.wins++;
+
+        savePlayers();
+
+        render();
+
+    }
+
+
+    /*
+    ========================================
+    -15 AURA
+    ========================================
+    */
+
+    function removeAura(id) {
+
+        const player =
+            players.find(p => p.id === id);
+
+        if (!player) return;
+
+        player.points -= 15;
+
+        player.losses++;
+
+        savePlayers();
+
+        render();
+
+    }
+
+
+    /*
+    ========================================
+    MODAL
+    ========================================
+    */
+
+    function openModal(player = null) {
+
+        const modal =
+            document.getElementById("playerModal");
+
+        const title =
+            document.getElementById("modalTitle");
+
+        editingId =
+            player ? player.id : null;
+
+
+        if (player) {
+
+            title.textContent =
+                "Editar farmador";
+
+            document.getElementById("name").value =
+                player.name;
+
+            document.getElementById("points").value =
+                player.points;
+
+            document.getElementById("wins").value =
+                player.wins;
+
+            document.getElementById("losses").value =
+                player.losses;
+
+        } else {
+
+            title.textContent =
+                "Adicionar farmador";
+
+            document
+                .getElementById("playerForm")
+                .reset();
+
+            document.getElementById("points").value = 0;
+
+            document.getElementById("wins").value = 0;
+
+            document.getElementById("losses").value = 0;
+
+        }
+
+
+        modal.classList.add("active");
+
+    }
+
+
+    /*
+    ========================================
+    FECHAR MODAL
+    ========================================
+    */
+
+    function closeModal() {
+
+        document
+            .getElementById("playerModal")
+            .classList.remove("active");
+
+        editingId = null;
+
+    }
+
+
+    /*
+    ========================================
+    EDITAR
+    ========================================
+    */
+
+    function editPlayer(id) {
+
+        const player =
+            players.find(p => p.id === id);
+
+        if (!player) return;
+
+        openModal(player);
+
+    }
+
+
+    /*
+    ========================================
+    EXCLUIR
+    ========================================
+    */
+
+    function deletePlayer(id) {
+
+        const player =
+            players.find(p => p.id === id);
+
+        if (!player) return;
+
+
+        if (!confirm(
+            `Excluir ${player.name} do Farmadouro de Aura?`
+        )) {
+            return;
+        }
+
+
+        players =
+            players.filter(
+                p => p.id !== id
+            );
+
+
+        savePlayers();
+
+        render();
+
+    }
+
+
+    /*
+    ========================================
+    FORMULÁRIO
+    ========================================
+    */
+
+    document
+        .getElementById("playerForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document
+                        .getElementById("name")
+                        .value
+                        .trim();
+
+
+                const points =
+                    Number(
+                        document
+                            .getElementById("points")
+                            .value
+                    );
+
+
+                const wins =
+                    Number(
+                        document
+                            .getElementById("wins")
+                            .value
+                    );
+
+
+                const losses =
+                    Number(
+                        document
+                            .getElementById("losses")
+                            .value
+                    );
+
+
+                if (!name) return;
+
+
+                if (editingId !== null) {
+
+                    const player =
+                        players.find(
+                            p => p.id === editingId
+                        );
+
+
+                    if (player) {
+
+                        player.name = name;
+
+                        player.points = points;
+
+                        player.wins = wins;
+
+                        player.losses = losses;
+
+                    }
+
+                } else {
+
+                    players.push({
+
+                        id: Date.now(),
+
+                        name: name,
+
+                        points: points,
+
+                        wins: wins,
+
+                        losses: losses
+
+                    });
+
+                }
+
+
+                savePlayers();
+
+                closeModal();
+
+                render();
+
+            }
+        );
+
+
+    /*
+    ========================================
+    PESQUISA
+    ========================================
+    */
+
+    document
+        .getElementById("searchInput")
+        .addEventListener(
+            "input",
+            function() {
+
+                renderRanking(this.value);
+
+            }
+        );
+
+
+    /*
+    ========================================
+    RESETAR
+    ========================================
+    */
+
+    function resetRanking() {
+
+        if (!confirm(
+            "Resetar o Farmadouro? Todos voltarão para 0 aura."
+        )) {
+            return;
+        }
+
+
+        players =
+            JSON.parse(
+                JSON.stringify(defaultPlayers)
+            );
+
+
+        savePlayers();
+
+        render();
+
+    }
+
+
+    /*
+    ========================================
+    FECHAR CLICANDO FORA
+    ========================================
+    */
+
+    document
+        .getElementById("playerModal")
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === this) {
+
+                    closeModal();
+
+                }
+
+            }
+        );
+
+
+    /*
+    ========================================
+    ESC
+    ========================================
+    */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Escape") {
+
+                closeModal();
+
+            }
+
+        }
+    );
+
+
+    /*
+    ========================================
+    SEGURANÇA
+    ========================================
+    */
+
+    function escapeHTML(text) {
+
+        return text
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+
+    }
+
+
+    /*
+    ========================================
+    INICIAR
+    ========================================
+    */
+
+    render();
+
+</script>
+
+</body>
+</html>
